@@ -2,7 +2,7 @@ import React from "react";
 import { Text, View, StyleSheet } from "react-native";
 
 //Reusable cards to store other weather data on the WeatherDeatils screen such as humidity or visibility
-const DetailWeatherCardsComponent = (weatherDetailName, weatherDetails) => {
+const DetailWeatherCardsComponent = ({ weatherDetailName, weatherDetails }) => {
 
     return (
         <View style={styles.mainContainer}>

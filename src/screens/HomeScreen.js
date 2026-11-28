@@ -9,24 +9,27 @@ import SearchBarComponent from '../components/SearchBarComponent';
 import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import useGelocatingApi from '../hooks/useGeolocatingApi';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
+import useDetailWeatherScreen from '../hooks/useDetailWeatherScreen';
 
 const HomeScreen = ({ navigation }) => {
 
     //const [yourCity, setYourCity] = useState("");
     //const [measurementSystem, setMeasurementSystem] = useState(true);
-    const [yourCity, setSearchedCity] = useGelocatingApi();
+    const [yourCity, setSearchedCity] = useGelocatingApi('Calgary');
+    const [searchedCityWeather, setSearchedCityWeather] = useDetailWeatherScreen();
     const { measurementSystem, setMeasurementSystem } = useMeasurementSystemContext();
+    //    const [getCityWeather, , isLoading, error] = useDetailWeatherScreen(measurementSystem);
 
     useEffect(() => {
-
+        getCityWeather(measurementSystem, yourCity)
     }, {})
 
-    function setMeasurementSystems(celsOrFaren) {
+    /*function setMeasurementSystems(celsOrFaren) {
         return celsOrFaren ? "Metric" : "Imperial"
-    }
+    }*/
 
     function changeMeasurements() {
-        setMeasurementSystem(previousState => !previousState);
+        setMeasurementSystem(previousState => previousState === "metric" ? "imperial" : "metric");
     }
 
     //https://api.openweathermap.org/data/2.5/weather?lat=51.0501&lon=-114.0853&appid={API key}
@@ -52,6 +55,7 @@ const HomeScreen = ({ navigation }) => {
                     temperature={yourCity.main.temp}
                     measurementSystem={measurementSystem}
                     changeMeasurements={changeMeasurements}
+                    showMeasurementToggle={true}
                 />
             </TouchableOpacity>
         </View>
@@ -86,3 +90,53 @@ const styles = StyleSheet.create({
 })
 
 export default HomeScreen;
+
+/**
+ * 
+ * {
+    "coord": {
+        "lon": 10.99,
+        "lat": 44.34
+    },
+    "weather": [
+        {
+            "id": 802,
+            "main": "Clouds",
+            "description": "scattered clouds",
+            "icon": "03n"
+        }
+    ],
+    "base": "stations",
+    "main": {
+        "temp": 277.71,
+        "feels_like": 274.86,
+        "temp_min": 277.71,
+        "temp_max": 277.71,
+        "pressure": 1001,
+        "humidity": 86,
+        "sea_level": 1001,
+        "grnd_level": 938
+    },
+    "visibility": 97,
+    "wind": {
+        "speed": 3.37,
+        "deg": 205,
+        "gust": 8.57
+    },
+    "clouds": {
+        "all": 39
+    },
+    "dt": 1795039160,
+    "sys": {
+        "type": 2,
+        "id": 2011351,
+        "country": "IT",
+        "sunrise": 1794982539,
+        "sunset": 1795016817
+    },
+    "timezone": 3600,
+    "id": 3163858,
+    "name": "Zocca",
+    "cod": 200
+}
+ */

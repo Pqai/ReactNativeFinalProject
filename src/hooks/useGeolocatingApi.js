@@ -3,8 +3,8 @@ import WeatherLayer from "../api/WeatherLayer";
 
 const useGelocatingApi = (searchCityKey) => {
 
-    //This was getApiData
-    //Copy pasted from search screen
+    //This hook is to getthe geolocation of a searched city from the search bar
+
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
 

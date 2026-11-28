@@ -2,7 +2,7 @@ import React from "react";
 import { Text, View, StyleSheet, TouchableOpacity, Image } from "react-native";
 
 //The Big weather card displayed on the home menu and detailed weather screen
-const MainWeatherCardComponent = (city, country, temperature, measurementSystem, changeMeasurements, image_url) => {
+const MainWeatherCardComponent = ({ city, country, temperature, measurementSystem, changeMeasurements, image_url, showMeasurementToggle = false }) => {
 
     //put this in a touchableopacity on the home screen.
     return (
@@ -15,12 +15,15 @@ const MainWeatherCardComponent = (city, country, temperature, measurementSystem,
 
                     <Text style={styles.temperatureInfo}>{temperature}</Text>
 
-                    <TouchableOpacity
-                        style={styles.switchMeasurementsButton}
-                        onPress={changeMeasurements}
-                    >
-                        <Text style={styles.measurementSystemText}>{measurementSystem}</Text>
-                    </TouchableOpacity>
+                    {showMeasurementToggle && (
+                        <TouchableOpacity
+                            style={styles.switchMeasurementsButton}
+                            onPress={changeMeasurements}
+                        >
+                            <Text style={styles.measurementSystemText}>{measurementSystem === "metric" ? "°F" : "°C"}</Text>
+                        </TouchableOpacity>
+                    )}
+
                 </View>
 
                 <View style={styles.weatherIconSide}>

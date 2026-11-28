@@ -2,7 +2,7 @@ import { Text, View, StyleSheet, Image } from "react-native";
 
 
 //A smaller version of the main weather card meant for being displayed in the Flatlist when searching on the search screen
-const MiniWeatherCardComponent = (city, country, temperature, image_url, navigateToPage) => {
+const MiniWeatherCardComponent = ({ city, country, temperature, image_url, navigateToPage }) => {
     //Mini cards for the flatlist display in the search screen
     return (
         <View style={styles.miniWeatherCard}>
@@ -16,8 +16,9 @@ const MiniWeatherCardComponent = (city, country, temperature, image_url, navigat
                 </View>
 
                 <View style={styles.weatherIconSide}>
-                    <Image style={styles.weatherIcon}
-
+                    <Image
+                        style={styles.weatherIcon}
+                        source={{ uri: image_url }}
                     />
                 </View>
             </View>

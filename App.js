@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import HomeScreen from './src/screens/HomeScreen';
 import SearchScreen from './src/screens/SearchScreen';
 import DetailedWeatherScreen from './src/screens/DetailedWeatherScreen';
-import { useMeasurementSystemContext } from './src/hooks/useMeasurementSystem';
+import { MeasurementSystemProvider } from './src/hooks/useMeasurementSystem';
 import { useState } from 'react';
 
 const Stack = createNativeStackNavigator();
