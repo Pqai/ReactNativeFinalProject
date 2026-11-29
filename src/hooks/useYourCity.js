@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
 import WeatherLayer from "../api/WeatherLayer";
-import { measure } from "react-native-reanimated";
 
 //This hook is meant for when you want to automatically load a cities weather without user input
 //To be used to automatically display a city on the homepage upon loading
@@ -13,7 +12,11 @@ const useYourCity = (item, measurementSystem) => {
 
     useEffect(() => {
 
-        const fetchYourCity = useCallback(async (url) => {
+        if (!item?.lat || !item?.lon) {
+            return;
+        }
+
+        const fetchYourCity = async () => {
             try {
                 const weatherResponse = await WeatherLayer.get("/data/2.5", {
                     params: {
@@ -31,10 +34,14 @@ const useYourCity = (item, measurementSystem) => {
             } finally {
                 setIsLoading(false);
             }
-        }, [item.lat, item.lon, measurementSystem]);
-    })
+        };
+
+        fetchYourCity();
+
+    }, [item?.lat, item?.lon, measurementSystem]);
+
     return [yourCity, isLoading, error];
-}
+};
 
 export default useYourCity;
 /**

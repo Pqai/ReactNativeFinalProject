@@ -5,8 +5,6 @@ import { SafeAreaView, SafeAreaProvider, SafeAreaInsetsContext, useSafeAreaInset
 import { useNavigation } from '@react-navigation/native';
 
 import SearchBarComponent from '../components/SearchBarComponent';
-import axios from 'axios';
-import WeatherLayer from '../api/WeatherLayer';
 import MiniWeatherCardComponent from '../components/MiniWeatherCardComponent';
 import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import useGelocatingApi from '../hooks/useGeolocatingApi';
@@ -42,13 +40,14 @@ const SearchScreen = () => {
                         style={styles.miniWeatherCard}
                     >
                         <TouchableOpacity
+                            disabled={isLoading}
                             onPress={() => getCityWeather(item)}
                         >
                             <MiniWeatherCardComponent
                                 city={item.name}
-                                country={item.country}
-                                temperature={item.temp}
-                                image_url={item.icon}
+                                country={item.sys.country}
+                                temperature={item.main.temp}
+                                image_url={item.weather.icon}
                             />
                         </TouchableOpacity>
                     </View>

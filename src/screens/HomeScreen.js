@@ -10,23 +10,18 @@ import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import useGelocatingApi from '../hooks/useGeolocatingApi';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 import useDetailWeatherScreen from '../hooks/useDetailWeatherScreen';
+import useYourCity from '../hooks/useYourCity';
 
 const HomeScreen = ({ navigation }) => {
 
-    //const [yourCity, setYourCity] = useState("");
-    //const [measurementSystem, setMeasurementSystem] = useState(true);
-    const [yourCity, setSearchedCity] = useGelocatingApi('Calgary');
-    const [searchedCityWeather, setSearchedCityWeather] = useDetailWeatherScreen();
+    const [searchedCity] = useGelocatingApi('Calgary');
     const { measurementSystem, setMeasurementSystem } = useMeasurementSystemContext();
-    //    const [getCityWeather, , isLoading, error] = useDetailWeatherScreen(measurementSystem);
+    const [yourCity, isLoading, error] = useYourCity(searchedCity[0], measurementSystem);
 
     useEffect(() => {
         getCityWeather(measurementSystem, yourCity)
     }, {})
 
-    /*function setMeasurementSystems(celsOrFaren) {
-        return celsOrFaren ? "Metric" : "Imperial"
-    }*/
 
     function changeMeasurements() {
         setMeasurementSystem(previousState => previousState === "metric" ? "imperial" : "metric");
@@ -48,11 +43,17 @@ const HomeScreen = ({ navigation }) => {
                 <View style={styles.EmptyBlock}>{/** Empty Block to allow open styling needed in the wireframe*/}</View>
             </View>
 
-            <TouchableOpacity onPress={() => navigation.navigate("DetailedWeather")}> {/**Fix this later */}
+
+            <TouchableOpacity
+                onPress={() => navigation.navigate("DetailedWeather", {
+                    weatherData: yourCity
+                })}
+            >
                 <MainWeatherCardComponent
                     city={yourCity.name}
                     country={yourCity.sys.country}
                     temperature={yourCity.main.temp}
+                    image_url={yourCity.weather.icon}
                     measurementSystem={measurementSystem}
                     changeMeasurements={changeMeasurements}
                     showMeasurementToggle={true}

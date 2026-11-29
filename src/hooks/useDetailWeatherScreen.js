@@ -29,7 +29,10 @@ const useDetailWeatherScreen = (measurementSystem) => {
             })
 
         } catch (error) {
-            console.error("Weather retrieval API error:", error)
+            console.error("Weather retrieval API error:", error);
+            setError(error);
+        } finally {
+            setIsLoading(false);
         }
     }
 
