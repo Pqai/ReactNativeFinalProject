@@ -30,10 +30,12 @@ const useGelocatingApi = (searchCityKey) => {
             } finally {
 
             }
-        }
+        };
+
+        getApiData();
     }, [searchCityKey]);
 
-    return [searchedCity, setSearchedCity];
+    return [searchedCity, setSearchedCity, isLoading, error];
 }
 
 export default useGelocatingApi;

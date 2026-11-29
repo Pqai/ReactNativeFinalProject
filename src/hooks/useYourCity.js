@@ -1,31 +1,42 @@
 import { useState, useEffect, useCallback } from "react";
 import WeatherLayer from "../api/WeatherLayer";
+import { measure } from "react-native-reanimated";
 
 //This hook is meant for when you want to automatically load a cities weather without user input
 //To be used to automatically display a city on the homepage upon loading
 //the app
-const useYourCity = (item) => {
+const useYourCity = (item, measurementSystem) => {
 
-    const [yourCity, setYourCity] = useState([]);
+    const [yourCity, setYourCity] = useState(null);
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState(null);
 
-    const fetchYourCity = useCallback(async (url) => {
-        try {
-            const weatherResponse = await WeatherLayer.get("/data/2.5", {
-                params: {
-                    lat: city.data.lat,
-                    lon: city.data.lon,
-                    units: measurementSystem,
-                }
-            });
+    useEffect(() => {
 
+        const fetchYourCity = useCallback(async (url) => {
+            try {
+                const weatherResponse = await WeatherLayer.get("/data/2.5", {
+                    params: {
+                        lat: city.data.lat,
+                        lon: city.data.lon,
+                        units: measurementSystem,
+                    }
+                });
 
+                setYourCity(weatherResponse.data);
 
-        } catch (error) {
-            console.error("Weather retrieval API error:", error)
-        }
+            } catch (error) {
+                console.error("Weather retrieval API error:", error);
+                setError(error);
+            } finally {
+                setIsLoading(false);
+            }
+        }, [item.lat, item.lon, measurementSystem]);
     })
-
+    return [yourCity, isLoading, error];
 }
+
+export default useYourCity;
 /**
  * const getCityWeather = async (item) => {
  
