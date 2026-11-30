@@ -2,9 +2,12 @@ import React from "react";
 import { Text, View, StyleSheet, TouchableOpacity, TextInput } from "react-native";
 import BackButtonComponent from "./BackButtonComponent";
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { useNavigation } from "@react-navigation/native";
 
 
-const SearchBarComponent = ({ search, onChangeTerm, searchCity, navigation }) => {
+const SearchBarComponent = ({ search, onChangeTerm, searchCity }) => {
+
+    const navigation = useNavigation();
 
     return (
         <View style={styles.container}>
@@ -16,8 +19,8 @@ const SearchBarComponent = ({ search, onChangeTerm, searchCity, navigation }) =>
                 style={styles.searchBar}
                 placeholder="Enter location"
                 value={search}
-                onChangeText={search}
-                onPress={() => navigation.navigate("Search")}
+                onChangeText={onChangeTerm}
+                onFocus={() => navigation.navigate("Search")}
             />
 
             {/**When Pressed will finally send an api call to search a cities weather so that constant api calls are not made*/}

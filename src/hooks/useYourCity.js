@@ -46,27 +46,3 @@ const useYourCity = (item, measurementSystem) => {
 };
 
 export default useYourCity;
-/**
- * const getCityWeather = async (item) => {
- 
-         try {
-             const weatherResponse = await WeatherLayer.get("/data/2.5/weather", {
-                 params: {
-                     lat: item.lat,
-                     lon: item.lon,
-                     units: measurementSystem,
-                 }
-             });
- 
-             navigation.navigate("DetailedWeather", {
-                 weatherData: weatherResponse.data
-             })
- 
-         } catch (error) {
-             console.error("Weather retrieval API error:", error)
-         }
-     }
- 
-     return [getCityWeather, isLoading, error];
- }
- */
