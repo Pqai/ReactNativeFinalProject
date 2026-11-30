@@ -4,7 +4,7 @@ import BackButtonComponent from "./BackButtonComponent";
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 
 
-const SearchBarComponent = ({ term, onChangeTerm, searchCity, navigation }) => {
+const SearchBarComponent = ({ search, onChangeTerm, searchCity, navigation }) => {
 
     return (
         <View style={styles.container}>
@@ -15,8 +15,8 @@ const SearchBarComponent = ({ term, onChangeTerm, searchCity, navigation }) => {
             <TextInput
                 style={styles.searchBar}
                 placeholder="Enter location"
-                value={term}
-                onChangeText={onChangeTerm}
+                value={search}
+                onChangeText={search}
                 onPress={() => navigation.navigate("Search")}
             />
 

@@ -3,13 +3,11 @@ import { useRoute } from '@react-navigation/native';
 import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View, Image } from "react-native";
 import { SafeAreaView, SafeAreaProvider, SafeAreaInsetsContext, useSafeAreaInsets, } from 'react-native-safe-area-context';
 
-import WeatherLayer from '../api/WeatherLayer';
 import MainWeatherCardComponent from '../components/MainWeatherCardComponent';
 import SearchBarComponent from '../components/SearchBarComponent';
 import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import useGelocatingApi from '../hooks/useGeolocatingApi';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
-import useDetailWeatherScreen from '../hooks/useDetailWeatherScreen';
 import useYourCity from '../hooks/useYourCity';
 
 const HomeScreen = ({ navigation }) => {
@@ -17,10 +15,6 @@ const HomeScreen = ({ navigation }) => {
     const [searchedCity] = useGelocatingApi('Calgary');
     const { measurementSystem, setMeasurementSystem } = useMeasurementSystemContext();
     const [yourCity, isLoading, error] = useYourCity(searchedCity[0], measurementSystem);
-
-    useEffect(() => {
-        getCityWeather(measurementSystem, yourCity)
-    }, {})
 
 
     function changeMeasurements() {

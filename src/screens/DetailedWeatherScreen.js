@@ -20,36 +20,47 @@ const DetailedWeatherScreen = ({ route }) => {
             <SearchBarComponent />
 
             <MainWeatherCardComponent
-                city={route.name}
-                country={route.sys.country}
-                temperature={route.main.temp}
-                image_url={route.weather.icon}
+                city={weatherData.name}
+                country={weatherData.sys.country}
+                temperature={weatherData.main.temp}
+                image_url={weatherData.weather.icon}
             />
             <View style={styles.weatherCardGrid}>
                 <DetailWeatherCardsComponent
                     weatherDetailName={"Pressure"}
-                    weatherDetails={route.main.pressure}
+                    weatherDetails={weatherData.main.pressure}
                 />
                 <DetailWeatherCardsComponent
                     weatherDetailName={"Humidity"}
-                    weatherDetails={route.main.humidity}
+                    weatherDetails={weatherData.main.humidity}
                 />
                 <DetailWeatherCardsComponent
                     weatherDetailName={"Visibility"}
-                    weatherDetails={route.main.humidity}
+                    weatherDetails={weatherData.humidity}
                 />
                 <SplitDetailWeatherCardsComponent
                     weatherDetailName={"Sunrise"}
-                    weatherDetails={route.main.humidity}
+                    weatherDetails={(weatherData.sys.sunrise)}
 
                     secondWeatherDetailName={"Sunset"}
-                    secondWeatherDetails={route.main.humidity}
+                    secondWeatherDetails={(weatherData.sys.sunset)}
                 />
             </View>
 
         </View>
     )
 }
+
+const styles = StyleSheet.create({
+    MainContainer: {
+        flex: 1
+    },
+    weatherCardGrid: {
+
+    }
+})
+
+export default DetailedWeatherScreen;
 
 /**
  * 
@@ -102,14 +113,3 @@ const DetailedWeatherScreen = ({ route }) => {
     "cod": 200
 }
  */
-
-const styles = StyleSheet.create({
-    MainContainer: {
-        flex: 1
-    },
-    weatherCardGrid: {
-
-    }
-})
-
-export default DetailedWeatherScreen;

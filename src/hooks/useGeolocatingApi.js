@@ -7,13 +7,20 @@ const useGelocatingApi = (searchCityKey) => {
 
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
-
     const [searchedCity, setSearchedCity] = useState([]);
 
     useEffect(() => {
 
+        if (!searchCityKey?.trim()) {
+            setSearchedCity([]);
+            return;
+        }
+
         const getApiData = async () => {
             try {
+                setIsLoading(true);
+                setError(null);
+
                 const response = await WeatherLayer.get("/geo/1.0/direct", {
                     params: {
                         q: searchCityKey,
@@ -28,7 +35,7 @@ const useGelocatingApi = (searchCityKey) => {
             } catch (error) {
                 console.error("Geolocating API error:", error);
             } finally {
-
+                setIsLoading(false);
             }
         };
 

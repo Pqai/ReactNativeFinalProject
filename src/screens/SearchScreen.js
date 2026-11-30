@@ -26,7 +26,7 @@ const SearchScreen = () => {
 
             <SearchBarComponent
                 term={search}
-                onChangeTerm={(newSearch) => {
+                onChangeTerm={(/*newSearch*/) => {
                     setSearch(newSearch);
                 }}
                 searchCity={search}

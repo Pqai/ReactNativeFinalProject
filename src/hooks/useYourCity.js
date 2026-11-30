@@ -12,16 +12,18 @@ const useYourCity = (item, measurementSystem) => {
 
     useEffect(() => {
 
-        if (!item?.lat || !item?.lon) {
+        if (!item?.lat == null || !item?.lon == null) {
             return;
         }
 
         const fetchYourCity = async () => {
             try {
+                setIsLoading(true);
+                setError(null);
                 const weatherResponse = await WeatherLayer.get("/data/2.5", {
                     params: {
-                        lat: city.data.lat,
-                        lon: city.data.lon,
+                        lat: item.data.lat,
+                        lon: item.data.lon,
                         units: measurementSystem,
                     }
                 });
