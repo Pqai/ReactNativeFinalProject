@@ -1,7 +1,7 @@
 import { Text, View, StyleSheet, Image, Dimensions } from "react-native";
 
 
-const { width, height } = Dimensions.get("Window");
+const { width, height } = Dimensions.get("window");
 
 //A smaller version of the main weather card meant for being displayed in the Flatlist when searching on the search screen
 const MiniWeatherCardComponent = ({ city, country, temperature, image_url, navigateToPage }) => {
@@ -20,7 +20,7 @@ const MiniWeatherCardComponent = ({ city, country, temperature, image_url, navig
                 <View style={styles.weatherIconSide}>
                     <Image
                         style={styles.weatherIcon}
-                        source={{ uri: image_url }}
+                        source={{ uri: `https://openweathermap.org/img/wn/${image_url}@2x.png` }}
                     />
                 </View>
             </View>

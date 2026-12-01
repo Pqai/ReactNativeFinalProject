@@ -3,7 +3,7 @@ import { View, StyleSheet, TouchableOpacity, Dimensions } from "react-native";
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useNavigation } from "@react-navigation/native";
 
-const { width, height } = Dimensions.get("Window");
+const { width, height } = Dimensions.get("window");
 
 const BackButtonComponent = () => {
     const navigation = useNavigation();

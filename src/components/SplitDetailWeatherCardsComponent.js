@@ -2,7 +2,7 @@ import React from "react";
 import { Text, View, StyleSheet, Dimensions } from "react-native";
 
 
-const { width, height } = Dimensions.get("Window");
+const { width, height } = Dimensions.get("window");
 
 //Reusable cards to store other weather data on the WeatherDeatils screen such as humidity or visibility
 const SplitDetailWeatherCardsComponent = ({ weatherDetailName, weatherDetails, secondWeatherDetailName, secondWeatherDetails }) => {

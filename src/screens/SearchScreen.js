@@ -11,13 +11,11 @@ import useGelocatingApi from '../hooks/useGeolocatingApi';
 import useDetailWeatherScreen from '../hooks/useDetailWeatherScreen';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 
-const { width, height } = Dimensions.get("Window");
-
 const SearchScreen = () => {
 
     const { measurementSystem, setMeasurementSystem } = useMeasurementSystemContext();
     const [search, setSearch] = useState('');
-    const [searchedCity, setSearchedCity] = useGelocatingApi(search);
+    const [searchedCity, searchCities, isSearching, searchError] = useGelocatingApi();
     const [getCityWeather, isLoading, error] = useDetailWeatherScreen(measurementSystem);
 
     const navigation = useNavigation();
@@ -29,7 +27,7 @@ const SearchScreen = () => {
             <SearchBarComponent
                 term={search}
                 onChangeTerm={setSearch}
-                searchCity={search}
+                searchCity={() => searchCities(search)}
             />
 
             <FlatList
@@ -47,7 +45,7 @@ const SearchScreen = () => {
                                 city={item.name}
                                 country={item.sys.country}
                                 temperature={item.main.temp}
-                                image_url={item.weather.icon}
+                                image_url={item.weather[0].icon}
                             />
                         </TouchableOpacity>
                     </View>

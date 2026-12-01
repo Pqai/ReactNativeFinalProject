@@ -9,8 +9,6 @@ import DetailWeatherCardsComponent from '../components/DetailWeatherCardsCompone
 import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import SplitDetailWeatherCardsComponent from '../components/SplitDetailWeatherCardsComponent';
 
-const { width, height } = Dimensions.get("Window");
-
 const DetailedWeatherScreen = ({ route }) => {
 
     const { weatherData } = route.params;

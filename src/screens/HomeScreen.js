@@ -10,7 +10,8 @@ import useGelocatingApi from '../hooks/useGeolocatingApi';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 import useYourCity from '../hooks/useYourCity';
 
-const { width, height } = Dimensions.get("Window");
+
+const { width, height } = Dimensions.get("window");
 
 const HomeScreen = ({ navigation }) => {
 
@@ -49,7 +50,7 @@ const HomeScreen = ({ navigation }) => {
                         city={yourCity.name}
                         country={yourCity.sys.country}
                         temperature={yourCity.main.temp}
-                        image_url={yourCity.weather.icon}
+                        image_url={yourCity.weather[0].icon}
                         measurementSystem={measurementSystem}
                         changeMeasurements={changeMeasurements}
                         showMeasurementToggle={true}
@@ -66,7 +67,6 @@ const styles = StyleSheet.create({
         padding: 10,
         flex: 1,
         alignItems: "center",
-        justifyContent: "center"
     },
     HeaderText: {
         fontSize: 20,
@@ -74,19 +74,20 @@ const styles = StyleSheet.create({
         flex: 3
     },
     HeaderContainer: {
-        flex: 1,
+        //flex: 1,
+        height: width * 0.05,
         flexDirection: "row"
     },
     DashLine: {
         backgroundColor: "#000000",
-        flex: 1
+        width: "100%",
+        height: 0.5
     },
     EmptyBlock: {
         flex: 1
     },
     TheMainDeco: {
-        flex: 3,
-        flexDirection: "column"
+        flexDirection: "column",
     },
 
 })

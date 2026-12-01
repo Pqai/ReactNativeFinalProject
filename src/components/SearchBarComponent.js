@@ -4,7 +4,7 @@ import BackButtonComponent from "./BackButtonComponent";
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from "@react-navigation/native";
 
-const { width, height } = Dimensions.get("Window");
+const { width, height } = Dimensions.get("window");
 
 const SearchBarComponent = ({ search, onChangeTerm, searchCity }) => {
 
@@ -36,21 +36,25 @@ const SearchBarComponent = ({ search, onChangeTerm, searchCity }) => {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         flexDirection: "row",
         backgroundColor: "#a47ea2",
         borderRadius: 10,
         width: width * 0.7,
-        height: width * 0.8,
+        //height: width * 0.8,
+        justifyContent: "flex-start"
     },
     searchBar: {
-        fontSize: 40,
-        fontWeight: "bold"
+        flex: 1,
+        fontSize: 20,
+        fontWeight: "bold",
+        paddingHorizontal: 10,
     },
     backButtonContainer: {
         margin: 5,
-        width: 10,
-        height: 10,
+        width: 20,
+        height: 20,
+        justifyContent: "center",
+        alignItems: "center",
     }
 })
 
