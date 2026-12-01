@@ -18,7 +18,7 @@ const SearchScreen = () => {
     const { measurementSystem, setMeasurementSystem } = useMeasurementSystemContext();
     const [search, setSearch] = useState('');
     const [searchedCity, setSearchedCity] = useGelocatingApi(search);
-    const [getCityWeather, , isLoading, error] = useDetailWeatherScreen(measurementSystem);
+    const [getCityWeather, isLoading, error] = useDetailWeatherScreen(measurementSystem);
 
     const navigation = useNavigation();
 
@@ -59,7 +59,10 @@ const SearchScreen = () => {
 
 const styles = StyleSheet.create({
     MainContainer: {
-        flex: 1
+        padding: 10,
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center"
     },
     miniWeatherCard: {
         margin: 10,

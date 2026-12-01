@@ -54,10 +54,13 @@ const DetailedWeatherScreen = ({ route }) => {
 
 const styles = StyleSheet.create({
     MainContainer: {
-        flex: 1
+        padding: 10,
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center"
     },
     weatherCardGrid: {
-
+        padding: 5,
     }
 })
 

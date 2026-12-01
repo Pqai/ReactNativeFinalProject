@@ -63,7 +63,10 @@ const HomeScreen = ({ navigation }) => {
 
 const styles = StyleSheet.create({
     MainContainer: {
-        flex: 1
+        padding: 10,
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center"
     },
     HeaderText: {
         fontSize: 20,
