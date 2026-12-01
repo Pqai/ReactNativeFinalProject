@@ -10,12 +10,12 @@ const SplitDetailWeatherCardsComponent = ({ weatherDetailName, weatherDetails, s
     //Special detail card for containers that show two sets of information that are related to each other
     return (
         <View style={styles.mainContainer}>
-            <View style={styles.textContainer}>
+            <View style={[styles.textContainer, { alignItems: "flex-start" }]}>
                 <Text style={styles.textInformation}>{weatherDetailName}</Text>
                 <Text style={styles.textInformationData}>{weatherDetails}</Text>
             </View>
 
-            <View style={styles.textContainer}>
+            <View style={[styles.textContainer, { alignItems: "flex-end" }]}>
                 <Text style={styles.textInformation}>{secondWeatherDetailName}</Text>
                 <Text style={styles.textInformationData}>{secondWeatherDetails}</Text>
             </View>

@@ -26,8 +26,8 @@ const styles = StyleSheet.create({
         alignItems: "flex-start"
     },
     logoContainer: {
-        width: 20,
-        height: 20,
+        width: 25,
+        height: 25,
     },
 })
 

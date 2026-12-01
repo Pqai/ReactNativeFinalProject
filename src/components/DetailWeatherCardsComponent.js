@@ -21,6 +21,8 @@ const styles = StyleSheet.create({
     mainContainer: {
         flex: 1,
         flexDirection: "column",
+        width: width * 0.33 + 20,
+        alignItems: "flex-start"
     },
     textContainer: {
         marginHorizontal: 2,
@@ -30,7 +32,7 @@ const styles = StyleSheet.create({
         fontSize: 10,
     },
     textInformationData: {
-        fontSize: 20,
+        fontSize: 25,
     }
 })
 
