@@ -1,5 +1,7 @@
-import { Text, View, StyleSheet, Image } from "react-native";
+import { Text, View, StyleSheet, Image, Dimensions } from "react-native";
 
+
+const { width, height } = Dimensions.get("Window");
 
 //A smaller version of the main weather card meant for being displayed in the Flatlist when searching on the search screen
 const MiniWeatherCardComponent = ({ city, country, temperature, image_url, navigateToPage }) => {

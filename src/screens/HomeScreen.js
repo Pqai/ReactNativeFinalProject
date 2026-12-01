@@ -1,6 +1,6 @@
 import React, { useEffect, useReducer, useState, useContext } from 'react';
 import { useRoute } from '@react-navigation/native';
-import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View, Image } from "react-native";
+import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View, Image, Dimensions } from "react-native";
 import { SafeAreaView, SafeAreaProvider, SafeAreaInsetsContext, useSafeAreaInsets, } from 'react-native-safe-area-context';
 
 import MainWeatherCardComponent from '../components/MainWeatherCardComponent';
@@ -9,6 +9,8 @@ import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import useGelocatingApi from '../hooks/useGeolocatingApi';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 import useYourCity from '../hooks/useYourCity';
+
+const { width, height } = Dimensions.get("Window");
 
 const HomeScreen = ({ navigation }) => {
 
@@ -37,22 +39,24 @@ const HomeScreen = ({ navigation }) => {
                 <View style={styles.EmptyBlock}>{/** Empty Block to allow open styling needed in the wireframe*/}</View>
             </View>
 
+            {yourCity && (
+                <TouchableOpacity
+                    onPress={() => navigation.navigate("DetailedWeather", {
+                        weatherData: yourCity
+                    })}
+                >
+                    <MainWeatherCardComponent
+                        city={yourCity.name}
+                        country={yourCity.sys.country}
+                        temperature={yourCity.main.temp}
+                        image_url={yourCity.weather.icon}
+                        measurementSystem={measurementSystem}
+                        changeMeasurements={changeMeasurements}
+                        showMeasurementToggle={true}
+                    />
+                </TouchableOpacity>
+            )}
 
-            <TouchableOpacity
-                onPress={() => navigation.navigate("DetailedWeather", {
-                    weatherData: yourCity
-                })}
-            >
-                <MainWeatherCardComponent
-                    city={yourCity.name}
-                    country={yourCity.sys.country}
-                    temperature={yourCity.main.temp}
-                    image_url={yourCity.weather.icon}
-                    measurementSystem={measurementSystem}
-                    changeMeasurements={changeMeasurements}
-                    showMeasurementToggle={true}
-                />
-            </TouchableOpacity>
         </View>
     )
 }

@@ -1,9 +1,10 @@
 import React from "react";
-import { Text, View, StyleSheet, TouchableOpacity, TextInput } from "react-native";
+import { Text, View, StyleSheet, TouchableOpacity, TextInput, Dimensions } from "react-native";
 import BackButtonComponent from "./BackButtonComponent";
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from "@react-navigation/native";
 
+const { width, height } = Dimensions.get("Window");
 
 const SearchBarComponent = ({ search, onChangeTerm, searchCity }) => {
 

@@ -1,5 +1,8 @@
 import React from "react";
-import { Text, View, StyleSheet, TouchableOpacity, Image } from "react-native";
+import { Text, View, StyleSheet, TouchableOpacity, Image, Dimensions } from "react-native";
+
+
+const { width, height } = Dimensions.get("Window");
 
 //The Big weather card displayed on the home menu and detailed weather screen
 const MainWeatherCardComponent = ({ city, country, temperature, measurementSystem, changeMeasurements, image_url, showMeasurementToggle = false }) => {

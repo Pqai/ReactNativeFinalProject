@@ -1,6 +1,6 @@
 import React, { useReducer, useState, useEffect } from 'react';
 import { useRoute } from '@react-navigation/native';
-import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View, Image } from "react-native";
+import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View, Image, Dimensions } from "react-native";
 import { SafeAreaView, SafeAreaProvider, SafeAreaInsetsContext, useSafeAreaInsets, } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
@@ -10,6 +10,8 @@ import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import useGelocatingApi from '../hooks/useGeolocatingApi';
 import useDetailWeatherScreen from '../hooks/useDetailWeatherScreen';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
+
+const { width, height } = Dimensions.get("Window");
 
 const SearchScreen = () => {
 
@@ -26,9 +28,7 @@ const SearchScreen = () => {
 
             <SearchBarComponent
                 term={search}
-                onChangeTerm={(/*newSearch*/) => {
-                    setSearch(newSearch);
-                }}
+                onChangeTerm={setSearch}
                 searchCity={search}
             />
 

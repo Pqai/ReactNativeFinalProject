@@ -1,8 +1,9 @@
 import React from "react";
-import { View, StyleSheet, TouchableOpacity } from "react-native";
+import { View, StyleSheet, TouchableOpacity, Dimensions } from "react-native";
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useNavigation } from "@react-navigation/native";
 
+const { width, height } = Dimensions.get("Window");
 
 const BackButtonComponent = () => {
     const navigation = useNavigation();
@@ -22,8 +23,8 @@ const BackButtonComponent = () => {
 const styles = StyleSheet.create({
     backButtonContainer: {
         margin: 5,
-        width: 10,
-        height: 10,
+        width: 25,
+        height: 25,
     }
 })
 
