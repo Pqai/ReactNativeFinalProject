@@ -41,7 +41,8 @@ const styles = StyleSheet.create({
         marginVertical: 3,
         marginHorizontal: 2,
         flexDirection: "column",
-        flex: 1,
+        flex: 2,
+        alignItems: "flex-start"
     },
     weatherIconSide: {
         flex: 1,
@@ -49,17 +50,20 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     temperatureText: {
-
+        marginTop: 5,
+        fontSize: 20,
     },
     cityNameText: {
-
+        fontSize: 12,
+        marginVertical: 3,
     },
     countryNameText: {
-
+        fontSize: 8,
+        marginVertical: 1,
     },
     weatherIcon: {
-        width: 5,
-        height: 5,
+        width: width * 0.33,
+        height: (width * 0.33 * 7) / 9,
     },
     innerInformationContainer: {
         paddingVertical: 15,

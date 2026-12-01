@@ -56,7 +56,8 @@ const styles = StyleSheet.create({
     },
     weatherIconSide: {
         flex: 1.5,
-        alignItems: "center"
+        alignItems: "center",
+        justifyContent: "center"
     },
     weatherIcon: {
         width: 5,
@@ -76,10 +77,11 @@ const styles = StyleSheet.create({
     switchMeasurementsButton: {
         borderRadius: 10,
         borderWidth: 2,
-        borderColor: "#000000"
+        borderColor: "#000000",
+        width: width * 0.33 + 20
     },
     measurementSystemText: {
-        fontSize: 10
+        fontSize: 20
     },
     innerInformationContainer: {
         paddingVertical: 15,
