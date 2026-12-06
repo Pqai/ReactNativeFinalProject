@@ -8,6 +8,10 @@ const { width, height } = Dimensions.get("window");
 const BackButtonComponent = () => {
     const navigation = useNavigation();
 
+    if (!navigation.canGoBack()) {
+        return null;
+    }
+
     return (
         <View>
             <TouchableOpacity
@@ -25,6 +29,8 @@ const styles = StyleSheet.create({
         margin: 5,
         width: 25,
         height: 25,
+        justifyContent: "center",
+        alignItems: "center"
     }
 })
 

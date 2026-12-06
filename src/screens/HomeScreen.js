@@ -15,9 +15,8 @@ const { width, height } = Dimensions.get("window");
 
 const HomeScreen = ({ navigation }) => {
 
-    const [searchedCity] = useGelocatingApi('Calgary');
     const { measurementSystem, setMeasurementSystem } = useMeasurementSystemContext();
-    const [yourCity, isLoading, error] = useYourCity(searchedCity[0], measurementSystem);
+    const [yourCity, isLoading, error] = useYourCity(measurementSystem);
 
 
     function changeMeasurements() {

@@ -47,7 +47,9 @@ const styles = StyleSheet.create({
         //flexDirection: "row",
         padding: 10,
         height: "100%",
-        width: "100%"
+        width: width * 0.9,
+        backgroundColor: "#9a06b1",
+        borderRadius: 10,
     },
     textInformationSide: {
         flex: 2.5,

@@ -12,18 +12,15 @@ const useYourCity = (item, measurementSystem) => {
 
     useEffect(() => {
 
-        if (!item?.lat == null || !item?.lon == null) {
-            return;
-        }
-
         const fetchYourCity = async () => {
             try {
                 setIsLoading(true);
                 setError(null);
-                const weatherResponse = await WeatherLayer.get("/data/2.5", {
+
+                const weatherResponse = await WeatherLayer.get("/data/2.5/weather", {
                     params: {
-                        lat: item.data.lat,
-                        lon: item.data.lon,
+                        lat: "51.0501",
+                        lon: "-114.0853",
                         units: measurementSystem,
                     }
                 });
@@ -40,7 +37,7 @@ const useYourCity = (item, measurementSystem) => {
 
         fetchYourCity();
 
-    }, [item?.lat, item?.lon, measurementSystem]);
+    }, [measurementSystem]);
 
     return [yourCity, isLoading, error];
 };
