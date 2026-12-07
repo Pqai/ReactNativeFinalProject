@@ -2,10 +2,12 @@ import React from "react";
 import { Text, View, StyleSheet, TouchableOpacity, Image, Dimensions } from "react-native";
 
 
+
 const { width, height } = Dimensions.get("window");
 
 //The Big weather card displayed on the home menu and detailed weather screen
 const MainWeatherCardComponent = ({ city, country, temperature, measurementSystem, changeMeasurements, image_url, showMeasurementToggle = false }) => {
+
 
     //put this in a touchableopacity on the home screen.
     return (
@@ -23,7 +25,7 @@ const MainWeatherCardComponent = ({ city, country, temperature, measurementSyste
                             style={styles.switchMeasurementsButton}
                             onPress={changeMeasurements}
                         >
-                            <Text style={styles.measurementSystemText}>{measurementSystem === "metric" ? "°F" : "°C"}</Text>
+                            <Text style={styles.measurementSystemText}>{measurementSystem === "metric" ? "Farenheit" : "Celsius"}</Text>
                         </TouchableOpacity>
                     )}
 
@@ -42,14 +44,18 @@ const MainWeatherCardComponent = ({ city, country, temperature, measurementSyste
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
+        //flex: 1,
         //margin: 20,
         //flexDirection: "row",
-        padding: 10,
-        height: "100%",
-        width: width * 0.9,
-        backgroundColor: "#9a06b1",
+        //padding: 10,
+        height: "70%",
+        width: width * 0.98,
+        backgroundColor: "#7d5883",
         borderRadius: 10,
+        marginVertical: 5,
+        borderColor: "#7e6580",
+        borderWidth: 5,
+        alignSelf: "center",
     },
     textInformationSide: {
         flex: 2.5,
@@ -62,8 +68,8 @@ const styles = StyleSheet.create({
         justifyContent: "center"
     },
     weatherIcon: {
-        width: width * 1,
-        height: (width * 0.8 * 7) / 6,
+        width: width * 0.65,
+        height: (width * 0.65 * 4) / 6,
     },
     cityName: {
         fontSize: 25,
@@ -80,7 +86,9 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         borderWidth: 2,
         borderColor: "#000000",
-        width: width * 0.33 + 20
+        width: width * 0.33 + 20,
+        alignItems: "center",
+        justifyContent: "center",
     },
     measurementSystemText: {
         fontSize: 20

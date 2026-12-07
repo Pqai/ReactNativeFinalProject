@@ -10,10 +10,11 @@ import useGelocatingApi from '../hooks/useGeolocatingApi';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 import useYourCity from '../hooks/useYourCity';
 
-
 const { width, height } = Dimensions.get("window");
 
 const HomeScreen = ({ navigation }) => {
+
+    const insets = useSafeAreaInsets();
 
     const { measurementSystem, setMeasurementSystem } = useMeasurementSystemContext();
     const [yourCity, isLoading, error] = useYourCity(measurementSystem);
@@ -25,7 +26,7 @@ const HomeScreen = ({ navigation }) => {
 
     //https://api.openweathermap.org/data/2.5/weather?lat=51.0501&lon=-114.0853&appid={API key}
     return (
-        <View style={styles.MainContainer}>
+        <View style={[styles.MainContainer, { paddingBottom: Math.max(insets.bottom, 16) }]}>
             <TopBarLogoComponent />
 
             <SearchBarComponent />
@@ -65,17 +66,20 @@ const styles = StyleSheet.create({
     MainContainer: {
         padding: 10,
         flex: 1,
-        alignItems: "center",
+        //alignItems: "center",
     },
     HeaderText: {
-        fontSize: 20,
+        fontSize: 45,
         fontWeight: "bold",
-        flex: 3
+        flex: 3,
+
     },
     HeaderContainer: {
-        //flex: 1,
+        flex: 2,
         height: width * 0.05,
-        flexDirection: "row"
+        flexDirection: "row",
+        marginVertical: 20,
+        marginHorizontal: 10,
     },
     DashLine: {
         backgroundColor: "#000000",
@@ -83,10 +87,13 @@ const styles = StyleSheet.create({
         height: 0.5
     },
     EmptyBlock: {
-        flex: 1
+        flex: 0.3
     },
     TheMainDeco: {
         flexDirection: "column",
+        //alignContent: "flex-start"
+        alignItems: "flex-start",
+        paddingVertical: 1,
     },
 
 })

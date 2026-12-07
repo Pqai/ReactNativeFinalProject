@@ -39,8 +39,8 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         backgroundColor: "#a47ea2",
         borderRadius: 10,
-        width: width * 0.7,
-        //height: width * 0.8,
+        width: width * 0.95,
+        height: (width * 0.8 * 4) / 20,
         justifyContent: "flex-start"
     },
     searchBar: {
