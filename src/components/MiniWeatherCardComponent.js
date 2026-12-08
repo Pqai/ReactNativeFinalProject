@@ -29,7 +29,7 @@ const MiniWeatherCardComponent = ({ city, country, temperature, image_url, navig
 const styles = StyleSheet.create({
     miniWeatherCard: {
         padding: 5,
-        marginVertical: 8,
+        //marginVertical: 8,
         width: width * 0.90,
         height: width * 0.38 + 20,
         flexDirection: "row",

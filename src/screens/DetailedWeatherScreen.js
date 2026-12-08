@@ -63,8 +63,9 @@ const styles = StyleSheet.create({
         justifyContent: "center"
     },
     weatherCardGrid: {
-        padding: 5,
-        flexDirection: "row"
+        paddingVertical: 5,
+        flexDirection: "row",
+        //padding
     }
 })
 

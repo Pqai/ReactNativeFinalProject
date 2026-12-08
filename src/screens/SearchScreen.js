@@ -8,7 +8,6 @@ import SearchBarComponent from '../components/SearchBarComponent';
 import MiniWeatherCardComponent from '../components/MiniWeatherCardComponent';
 import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import useGelocatingApi from '../hooks/useGeolocatingApi';
-import useDetailWeatherScreen from '../hooks/useDetailWeatherScreen';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 
 const SearchScreen = () => {
@@ -18,7 +17,6 @@ const SearchScreen = () => {
     const { measurementSystem } = useMeasurementSystemContext();
     const [search, setSearch] = useState('');
     const [searchedCity, searchCities, isSearching, searchError] = useGelocatingApi(measurementSystem);
-    //const [getCityWeather, isLoading, error] = useDetailWeatherScreen(measurementSystem);
 
     const navigation = useNavigation();
 

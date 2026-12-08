@@ -4,7 +4,7 @@ import WeatherLayer from "../api/WeatherLayer";
 //This hook is meant for when you want to automatically load a cities weather without user input
 //To be used to automatically display a city on the homepage upon loading
 //the app
-const useYourCity = (item, measurementSystem) => {
+const useYourCity = (measurementSystem) => {
 
     const [yourCity, setYourCity] = useState(null);
     const [isLoading, setIsLoading] = useState(false);

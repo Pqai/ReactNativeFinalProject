@@ -25,7 +25,7 @@ const MainWeatherCardComponent = ({ city, country, temperature, measurementSyste
                             style={styles.switchMeasurementsButton}
                             onPress={changeMeasurements}
                         >
-                            <Text style={styles.measurementSystemText}>{measurementSystem === "metric" ? "Farenheit" : "Celsius"}</Text>
+                            <Text style={styles.measurementSystemText}>{measurementSystem === "metric" ? "Fahrenheit" : "Celsius"}</Text>
                         </TouchableOpacity>
                     )}
 
