@@ -70,6 +70,7 @@ const styles = StyleSheet.create({
     weatherIcon: {
         width: width * 0.65,
         height: (width * 0.65 * 4) / 6,
+        marginRight: 50,
     },
     cityName: {
         fontSize: 25,

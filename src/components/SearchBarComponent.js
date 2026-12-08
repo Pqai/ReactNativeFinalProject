@@ -38,10 +38,12 @@ const styles = StyleSheet.create({
     container: {
         flexDirection: "row",
         backgroundColor: "#a47ea2",
-        borderRadius: 10,
+        borderRadius: 50,
         width: width * 0.95,
         height: (width * 0.8 * 4) / 20,
-        justifyContent: "flex-start"
+        justifyContent: "flex-start",
+        alignItems: "center",
+        paddingHorizontal: 10,
     },
     searchBar: {
         flex: 1,

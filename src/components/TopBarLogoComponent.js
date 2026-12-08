@@ -28,8 +28,8 @@ const styles = StyleSheet.create({
         width: "100%",
     },
     logoContainer: {
-        width: 35,
-        height: 35,
+        width: 50,
+        height: 55,
         marginVertical: 4,
     },
 })

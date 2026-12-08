@@ -69,31 +69,33 @@ const styles = StyleSheet.create({
         //alignItems: "center",
     },
     HeaderText: {
-        fontSize: 45,
+        fontSize: 40,
         fontWeight: "bold",
         flex: 3,
 
     },
     HeaderContainer: {
-        flex: 2,
-        height: width * 0.05,
+        flex: 1,
+        height: width * 2,
         flexDirection: "row",
-        marginVertical: 20,
-        marginHorizontal: 10,
+        //marginVertical: 20,
+        //marginHorizontal: 10,
     },
     DashLine: {
         backgroundColor: "#000000",
         width: "100%",
-        height: 0.5
+        height: 1,
+        //marginVertical: 5
     },
     EmptyBlock: {
-        flex: 0.3
+        flex: 1
     },
     TheMainDeco: {
         flexDirection: "column",
         //alignContent: "flex-start"
         alignItems: "flex-start",
-        paddingVertical: 1,
+        paddingVertical: 5,
+        flex: 3
     },
 
 })

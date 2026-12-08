@@ -13,6 +13,8 @@ import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 
 const SearchScreen = () => {
 
+    const insets = useSafeAreaInsets();
+
     const { measurementSystem, setMeasurementSystem } = useMeasurementSystemContext();
     const [search, setSearch] = useState('');
     const [searchedCity, searchCities, isSearching, searchError] = useGelocatingApi();
@@ -21,7 +23,7 @@ const SearchScreen = () => {
     const navigation = useNavigation();
 
     return (
-        <View style={styles.MainContainer}>
+        <View style={[styles.MainContainer, { paddingBottom: Math.max(insets.bottom, 16) }]}>
             <TopBarLogoComponent />
 
             <SearchBarComponent
@@ -60,7 +62,7 @@ const styles = StyleSheet.create({
         padding: 10,
         flex: 1,
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "space-around"
     },
     miniWeatherCard: {
         margin: 10,

@@ -13,8 +13,10 @@ const DetailedWeatherScreen = ({ route }) => {
 
     const { weatherData } = route.params;
 
+    const insets = useSafeAreaInsets();
+
     return (
-        <View style={styles.MainContainer}>
+        <View style={[styles.MainContainer, { paddingBottom: Math.max(insets.bottom, 16) }]}>
             <TopBarLogoComponent />
             <SearchBarComponent />
 
@@ -33,6 +35,9 @@ const DetailedWeatherScreen = ({ route }) => {
                     weatherDetailName={"Humidity"}
                     weatherDetails={weatherData.main.humidity}
                 />
+            </View>
+
+            <View style={styles.weatherCardGrid}>
                 <DetailWeatherCardsComponent
                     weatherDetailName={"Visibility"}
                     weatherDetails={weatherData.humidity}
@@ -59,6 +64,7 @@ const styles = StyleSheet.create({
     },
     weatherCardGrid: {
         padding: 5,
+        flexDirection: "row"
     }
 })
 
