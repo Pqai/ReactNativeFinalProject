@@ -27,7 +27,10 @@ const styles = StyleSheet.create({
     mainContainer: {
         flex: 1,
         flexDirection: "column",
-        justifyContent: "center"
+        justifyContent: "center",
+        backgroundColor: "#7d5883",
+        borderRadius: 10,
+
     },
     textContainer: {
         marginHorizontal: 2,

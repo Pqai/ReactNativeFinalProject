@@ -21,8 +21,11 @@ const styles = StyleSheet.create({
     mainContainer: {
         flex: 1,
         flexDirection: "column",
-        width: width * 0.33 + 20,
-        alignItems: "flex-start"
+        width: width * 0.10,
+        alignItems: "flex-start",
+        backgroundColor: "#7d5883",
+        borderRadius: 10,
+
     },
     textContainer: {
         marginHorizontal: 2,

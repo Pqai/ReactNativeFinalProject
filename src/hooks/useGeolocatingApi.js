@@ -54,6 +54,7 @@ const useGelocatingApi = (measurementSystem) => {
 
         } catch (error) {
             console.error("Geolocating API error:", error);
+            setError(error);
         } finally {
             setIsLoading(false);
         }

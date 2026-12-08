@@ -26,7 +26,7 @@ const useYourCity = (item, measurementSystem) => {
                 });
 
                 setYourCity(weatherResponse.data);
-
+                console.log("Current measurement system", measurementSystem)
             } catch (error) {
                 console.error("Weather retrieval API error:", error);
                 setError(error);

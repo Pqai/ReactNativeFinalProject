@@ -24,7 +24,7 @@ const DetailedWeatherScreen = ({ route }) => {
                 city={weatherData.name}
                 country={weatherData.sys.country}
                 temperature={weatherData.main.temp}
-                image_url={weatherData.weather.icon}
+                image_url={weatherData.weather[0].icon}
             />
             <View style={styles.weatherCardGrid}>
                 <DetailWeatherCardsComponent

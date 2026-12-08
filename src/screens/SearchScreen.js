@@ -15,10 +15,10 @@ const SearchScreen = () => {
 
     const insets = useSafeAreaInsets();
 
-    const { measurementSystem, setMeasurementSystem } = useMeasurementSystemContext();
+    const { measurementSystem } = useMeasurementSystemContext();
     const [search, setSearch] = useState('');
-    const [searchedCity, searchCities, isSearching, searchError] = useGelocatingApi();
-    const [getCityWeather, isLoading, error] = useDetailWeatherScreen(measurementSystem);
+    const [searchedCity, searchCities, isSearching, searchError] = useGelocatingApi(measurementSystem);
+    //const [getCityWeather, isLoading, error] = useDetailWeatherScreen(measurementSystem);
 
     const navigation = useNavigation();
 
@@ -34,14 +34,15 @@ const SearchScreen = () => {
 
             <FlatList
                 data={searchedCity}
-                keyExtractor={(item) => `${item.lat}-${item.lon}`}
+                keyExtractor={(item) => `${item.coord.lat}-${item.coord.lon}`}
                 renderItem={({ item }) => (
                     <View
                         style={styles.miniWeatherCard}
                     >
                         <TouchableOpacity
-                            disabled={isLoading}
-                            onPress={() => getCityWeather(item)}
+                            onPress={() => navigation.navigate("DetailedWeather", {
+                                weatherData: item
+                            })}
                         >
                             <MiniWeatherCardComponent
                                 city={item.name}
