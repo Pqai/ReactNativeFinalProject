@@ -40,7 +40,6 @@ const styles = StyleSheet.create({
 
     },
     textInformationSide: {
-        //marginVertical: ,
         marginHorizontal: 2,
         flexDirection: "column",
         flex: 1,

@@ -26,18 +26,16 @@ const SplitDetailWeatherCardsComponent = ({ weatherDetailName, weatherDetails, s
 const styles = StyleSheet.create({
     mainContainer: {
         flex: 1,
-        flexDirection: "column",
-        justifyContent: "center",
+        flexDirection: "row",
+        justifyContent: "space-between",
         alignItems: "center",
         backgroundColor: "#7d5883",
         borderRadius: 10,
         borderColor: "#7e6580",
         borderWidth: 5,
-
     },
     textContainer: {
-        //marginHorizontal: 1,
-        marginVertical: 5,
+        marginHorizontal: 5
     },
     textInformation: {
         fontSize: 15,

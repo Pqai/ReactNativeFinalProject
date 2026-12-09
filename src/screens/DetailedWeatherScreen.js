@@ -13,7 +13,10 @@ import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 
 //Converts Unix time from open weather api into standard 24 hour time keeping units 
 const ConvertUnixTime = (unixTime) => {
-    return new Date(unixTime * 1000).toLocaleString();
+    return new Date(unixTime * 1000).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
 };
 
 //Adds km to any data point that needs it or if imperial miles
