@@ -79,7 +79,7 @@ const SearchScreen = () => {
 
 const styles = StyleSheet.create({
     MainContainer: {
-        padding: 10,
+        padding: 5,
         flex: 1,
         alignItems: "center",
     },
