@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
         height: 55,
         marginVertical: 4,
     },
-})
+});
 
 
 export default TopBarLogoComponent;

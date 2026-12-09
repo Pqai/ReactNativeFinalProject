@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import WeatherLayer from "../api/WeatherLayer";
 import { useNavigation } from "@react-navigation/native";
 
+
 //This hook uses the geo location from UseGeolocatingApi to get the cities weather
 //  and display the city, country, weather icon and temperature in the miniWeatherCard
 //  where once presseed uses the data gotten from the api and displays said 
@@ -37,7 +38,7 @@ const useDetailWeatherScreen = (measurementSystem) => {
     }
 
     return [getCityWeather, isLoading, error];
-}
+};
 
 
 export default useDetailWeatherScreen;

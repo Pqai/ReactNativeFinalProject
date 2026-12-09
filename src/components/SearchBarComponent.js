@@ -4,6 +4,7 @@ import BackButtonComponent from "./BackButtonComponent";
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from "@react-navigation/native";
 
+
 const { width, height } = Dimensions.get("window");
 
 const SearchBarComponent = ({ search, onChangeTerm, searchCity }) => {
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
     }
-})
+});
 
 
 export default SearchBarComponent;

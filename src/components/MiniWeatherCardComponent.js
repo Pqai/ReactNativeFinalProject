@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
         width: width * 0.33,
         height: (width * 0.33 * 7) / 9,
     },
-})
+});
 
 
 export default MiniWeatherCardComponent;

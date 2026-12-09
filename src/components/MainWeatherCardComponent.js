@@ -2,7 +2,6 @@ import React from "react";
 import { Text, View, StyleSheet, TouchableOpacity, Image, Dimensions } from "react-native";
 
 
-
 const { width, height } = Dimensions.get("window");
 
 //The Big weather card displayed on the home menu and detailed weather screen
@@ -100,7 +99,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         flex: 1
     }
-})
+});
 
 
 export default MainWeatherCardComponent;

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import WeatherLayer from "../api/WeatherLayer";
 
+
 //This hook is meant for when you want to automatically load a cities weather without user input
 //To be used to automatically display a city on the homepage upon loading
 //the app

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import WeatherLayer from "../api/WeatherLayer";
 import { useNavigation } from "@react-navigation/native";
 
+
 const useGelocatingApi = (measurementSystem) => {
 
     //This hook is to get the geolocation of a searched city from the search bar

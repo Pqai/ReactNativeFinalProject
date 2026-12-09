@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     textInformationData: {
         fontSize: 25,
     }
-})
+});
 
 
 export default DetailWeatherCardsComponent;

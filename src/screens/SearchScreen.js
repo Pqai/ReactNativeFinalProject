@@ -10,6 +10,7 @@ import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import useGelocatingApi from '../hooks/useGeolocatingApi';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 
+
 const SearchScreen = () => {
 
     const insets = useSafeAreaInsets();

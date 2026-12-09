@@ -8,33 +8,42 @@ import MainWeatherCardComponent from '../components/MainWeatherCardComponent';
 import DetailWeatherCardsComponent from '../components/DetailWeatherCardsComponent';
 import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import SplitDetailWeatherCardsComponent from '../components/SplitDetailWeatherCardsComponent';
+import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
+
 
 //Converts Unix time from open weather api into standard 24 hour time keeping units 
-const ConvertUnixTime = ({ unixTime }) => {
-
-    Math.floor(new Date().getTime / 1000.0)
-
-    return (new Date(unixTime * 1000).toLocaleString())
-}
+const ConvertUnixTime = (unixTime) => {
+    return new Date(unixTime * 1000).toLocaleString();
+};
 
 //Adds km to any data point that needs it or if imperial miles
-const ConvertMetersToKm = () => {
+//Open weather by default returns meters for visibility
+const ConvertMetersToKm = (data, measurementSystem) => {
 
-}
+    //Returns km if metric
+    if (measurementSystem === "metric") {
+        return `${(data * 0.001).toFixed(2)} km`;
+    } else {
+        //Returns miles if impeerial
+        return `${(data / 1609.34708789).toFixed(2)} miles`;
+    }
+};
 
 //Adding % to any data that requires it 
-const AddPercentage = () => {
-
-}
+const AddPercentage = (data) => {
+    return (`${data} %`);
+};
 
 //Adds the kPa unit of measurement to any data that requires it
-const AddKpa = () => {
-
-}
+const AddKpa = (data) => {
+    return (`${(data / 10).toFixed(1)} kPa`);
+};
 
 const DetailedWeatherScreen = ({ route }) => {
 
     const { weatherData } = route.params;
+
+    const { measurementSystem } = useMeasurementSystemContext();
 
     const insets = useSafeAreaInsets();
 
@@ -52,25 +61,28 @@ const DetailedWeatherScreen = ({ route }) => {
             <View style={styles.weatherCardGrid}>
                 <DetailWeatherCardsComponent
                     weatherDetailName={"Pressure"}
-                    weatherDetails={weatherData.main.pressure}
+                    weatherDetails={AddKpa(weatherData.main.pressure)}
                 />
                 <DetailWeatherCardsComponent
                     weatherDetailName={"Humidity"}
-                    weatherDetails={weatherData.main.humidity}
+                    weatherDetails={AddPercentage(weatherData.main.humidity)}
                 />
             </View>
 
             <View style={styles.weatherCardGrid}>
                 <DetailWeatherCardsComponent
                     weatherDetailName={"Visibility"}
-                    weatherDetails={weatherData.visibility}
+                    weatherDetails={ConvertMetersToKm(
+                        weatherData.visibility,
+                        measurementSystem
+                    )}
                 />
                 <SplitDetailWeatherCardsComponent
                     weatherDetailName={"Sunrise"}
-                    weatherDetails={(weatherData.sys.sunrise)}
+                    weatherDetails={ConvertUnixTime(weatherData.sys.sunrise)}
 
                     secondWeatherDetailName={"Sunset"}
-                    secondWeatherDetails={(weatherData.sys.sunset)}
+                    secondWeatherDetails={ConvertUnixTime(weatherData.sys.sunset)}
                 />
             </View>
 

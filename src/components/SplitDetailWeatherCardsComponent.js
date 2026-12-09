@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     textInformationData: {
         fontSize: 20,
     }
-})
+});
 
 
 export default SplitDetailWeatherCardsComponent;
