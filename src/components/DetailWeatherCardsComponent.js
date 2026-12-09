@@ -23,6 +23,7 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         width: width * 0.10,
         height: (width * 0.30),
+        justifyContent: "center",
         alignItems: "flex-start",
         backgroundColor: "#7d5883",
         borderRadius: 10,

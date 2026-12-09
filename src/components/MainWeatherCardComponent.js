@@ -18,7 +18,7 @@ const MainWeatherCardComponent = ({ city, country, temperature, measurementSyste
                     <Text style={styles.cityName}>{city}</Text>
                     <Text style={styles.countryName}>{country}</Text>
 
-                    <Text style={styles.temperatureInfo}>{temperature}</Text>
+                    <Text style={styles.temperatureInfo}>{temperature} {measurementSystem === "metric" ? "°F" : "°C"}</Text>
 
                     {showMeasurementToggle && (
                         <TouchableOpacity

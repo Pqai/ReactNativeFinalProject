@@ -9,6 +9,28 @@ import DetailWeatherCardsComponent from '../components/DetailWeatherCardsCompone
 import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import SplitDetailWeatherCardsComponent from '../components/SplitDetailWeatherCardsComponent';
 
+const ConvertUnixTime = ({ unixTime }) => {
+
+    Math.floor(new Date().getTime / 1000.0)
+
+    return (new Date(unixTime * 1000).toLocaleString())
+}
+
+//Adds km to any data point that needs it or if imperial miles
+const ConvertMetersToKm = () => {
+
+}
+
+//Adding % to any data that requires it 
+const AddPercentage = () => {
+
+}
+
+//Adds the kPa unit of measurement to any data that requires it
+const AddKpa = () => {
+
+}
+
 const DetailedWeatherScreen = ({ route }) => {
 
     const { weatherData } = route.params;
@@ -40,7 +62,7 @@ const DetailedWeatherScreen = ({ route }) => {
             <View style={styles.weatherCardGrid}>
                 <DetailWeatherCardsComponent
                     weatherDetailName={"Visibility"}
-                    weatherDetails={weatherData.humidity}
+                    weatherDetails={weatherData.visibility}
                 />
                 <SplitDetailWeatherCardsComponent
                     weatherDetailName={"Sunrise"}
