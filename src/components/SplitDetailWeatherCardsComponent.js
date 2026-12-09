@@ -28,6 +28,7 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: "column",
         justifyContent: "center",
+        alignItems: "center",
         backgroundColor: "#7d5883",
         borderRadius: 10,
         borderColor: "#7e6580",
@@ -35,15 +36,15 @@ const styles = StyleSheet.create({
 
     },
     textContainer: {
-        marginHorizontal: 2,
+        //marginHorizontal: 1,
         marginVertical: 5,
     },
     textInformation: {
-        fontSize: 10,
+        fontSize: 15,
         paddingBottom: 5
     },
     textInformationData: {
-        fontSize: 20,
+        fontSize: 15,
     }
 });
 

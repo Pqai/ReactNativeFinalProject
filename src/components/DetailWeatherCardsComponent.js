@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
         marginVertical: 5,
     },
     textInformation: {
-        fontSize: 10,
+        fontSize: 15,
     },
     textInformationData: {
         fontSize: 25,
