@@ -80,6 +80,8 @@ const styles = StyleSheet.create({
     HeaderContainer: {
         height: (width * 0.4 * 7) / 9,
         flexDirection: "row",
+        marginTop: 30,
+        marginBottom: 15,
     },
     TheMainDeco: {
         flexDirection: "column",
@@ -88,7 +90,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
     DashLine: {
-        backgroundColor: "#000000",
+        backgroundColor: "#646363",
         width: "100%",
         height: 1,
         marginVertical: 30

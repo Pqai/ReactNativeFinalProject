@@ -16,7 +16,7 @@ const MainWeatherCardComponent = ({ city, country, temperature, measurementSyste
                     <Text style={styles.cityName}>{city}</Text>
                     <Text style={styles.countryName}>{country}</Text>
 
-                    <Text style={styles.temperatureInfo}>{temperature} {measurementSystem === "metric" ? "°C" : "°F"}</Text>
+                    <Text style={styles.temperatureInfo}>{temperature}{measurementSystem === "metric" ? "°C" : "°F"}</Text>
 
                     {showMeasurementToggle && (
                         <TouchableOpacity
@@ -67,21 +67,24 @@ const styles = StyleSheet.create({
         marginRight: 50,
     },
     cityName: {
-        fontSize: 25,
+        fontSize: 30,
     },
     countryName: {
         fontSize: 20,
+        marginBottom: 20,
     },
     temperatureInfo: {
         fontSize: 40,
     },
     switchMeasurementsButton: {
-        borderRadius: 10,
+        borderRadius: 30,
         borderWidth: 2,
-        borderColor: "#000000",
+        borderColor: "#554456",
         width: width * 0.33 + 20,
         alignItems: "center",
         justifyContent: "center",
+        height: (width * 0.33 + 20) / 3.5,
+        marginTop: 20,
     },
     measurementSystemText: {
         fontSize: 20

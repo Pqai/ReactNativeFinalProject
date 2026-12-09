@@ -4,7 +4,7 @@ import { Text, View, StyleSheet, Image, Dimensions } from "react-native";
 const { width, height } = Dimensions.get("window");
 
 //A smaller version of the main weather card meant for being displayed in the Flatlist when searching on the search screen
-const MiniWeatherCardComponent = ({ city, country, temperature, image_url }) => {
+const MiniWeatherCardComponent = ({ city, country, temperature, image_url, measurementSystem }) => {
     //Mini cards for the flatlist display in the search screen
     return (
         <View style={styles.miniWeatherCard}>
@@ -13,7 +13,7 @@ const MiniWeatherCardComponent = ({ city, country, temperature, image_url }) => 
                 <Text style={styles.cityNameText}>{city}</Text>
                 <Text style={styles.countryNameText}>{country}</Text>
 
-                <Text style={styles.temperatureText}>{temperature}</Text>
+                <Text style={styles.temperatureText}>{temperature}{measurementSystem === "metric" ? "°C" : "°F"}</Text>
             </View>
 
             <View style={styles.weatherIconSide}>
@@ -42,7 +42,8 @@ const styles = StyleSheet.create({
         marginHorizontal: 2,
         flexDirection: "column",
         flex: 1,
-        alignItems: "flex-start"
+        alignItems: "flex-start",
+        justifyContent: "space-around"
     },
     weatherIconSide: {
         flex: 1,
@@ -51,19 +52,19 @@ const styles = StyleSheet.create({
     },
     temperatureText: {
         marginTop: 5,
-        fontSize: 20,
+        fontSize: 50,
     },
     cityNameText: {
-        fontSize: 30,
-        marginVertical: 3,
+        fontSize: 25,
+        fontWeight: "bold"
     },
     countryNameText: {
         fontSize: 15,
-        marginVertical: 1,
+        marginBottom: 25,
     },
     weatherIcon: {
-        width: width * 0.33,
-        height: (width * 0.33 * 7) / 9,
+        width: width * 0.44,
+        height: (width * 0.44 * 7) / 9,
     },
 });
 
