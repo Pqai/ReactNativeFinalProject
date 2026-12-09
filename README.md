@@ -6,6 +6,9 @@ This project is about using the open weather api to display weather about your c
 ## Members 
 Jiego Pasamanero
 
+## Team Name
+Lightly Running
+
 ## Development Timeline
 By Novemeber 30 most of the UI should be finished and ready to be connected to an api.
 
