@@ -9,6 +9,7 @@ import DetailWeatherCardsComponent from '../components/DetailWeatherCardsCompone
 import TopBarLogoComponent from '../components/TopBarLogoComponent';
 import SplitDetailWeatherCardsComponent from '../components/SplitDetailWeatherCardsComponent';
 
+//Converts Unix time from open weather api into standard 24 hour time keeping units 
 const ConvertUnixTime = ({ unixTime }) => {
 
     Math.floor(new Date().getTime / 1000.0)
