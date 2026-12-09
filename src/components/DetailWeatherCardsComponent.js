@@ -22,9 +22,12 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: "column",
         width: width * 0.10,
+        height: (width * 0.30),
         alignItems: "flex-start",
         backgroundColor: "#7d5883",
         borderRadius: 10,
+        borderColor: "#7e6580",
+        borderWidth: 5,
 
     },
     textContainer: {
@@ -38,5 +41,6 @@ const styles = StyleSheet.create({
         fontSize: 25,
     }
 })
+
 
 export default DetailWeatherCardsComponent;

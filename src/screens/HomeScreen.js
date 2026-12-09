@@ -75,79 +75,32 @@ const styles = StyleSheet.create({
 
     },
     HeaderContainer: {
-        flex: 1,
-        height: width * 2,
+        //flex: 0.5,
+        height: (width * 0.4 * 7) / 9,
         flexDirection: "row",
         //marginVertical: 20,
         //marginHorizontal: 10,
+        //justifyContent: "center"
+    },
+    TheMainDeco: {
+        flexDirection: "column",
+        //alignContent: "center",
+        //alignItems: "center",
+        paddingVertical: 5,
+        flex: 3,
+
+        justifyContent: "center",
     },
     DashLine: {
         backgroundColor: "#000000",
         width: "100%",
         height: 1,
-        //marginVertical: 5
+        marginVertical: 30
     },
     EmptyBlock: {
         flex: 1
     },
-    TheMainDeco: {
-        flexDirection: "column",
-        //alignContent: "flex-start"
-        alignItems: "flex-start",
-        paddingVertical: 5,
-        flex: 3
-    },
+});
 
-})
 
 export default HomeScreen;
-
-/**
- * 
- * {
-    "coord": {
-        "lon": 10.99,
-        "lat": 44.34
-    },
-    "weather": [
-        {
-            "id": 802,
-            "main": "Clouds",
-            "description": "scattered clouds",
-            "icon": "03n"
-        }
-    ],
-    "base": "stations",
-    "main": {
-        "temp": 277.71,
-        "feels_like": 274.86,
-        "temp_min": 277.71,
-        "temp_max": 277.71,
-        "pressure": 1001,
-        "humidity": 86,
-        "sea_level": 1001,
-        "grnd_level": 938
-    },
-    "visibility": 97,
-    "wind": {
-        "speed": 3.37,
-        "deg": 205,
-        "gust": 8.57
-    },
-    "clouds": {
-        "all": 39
-    },
-    "dt": 1795039160,
-    "sys": {
-        "type": 2,
-        "id": 2011351,
-        "country": "IT",
-        "sunrise": 1794982539,
-        "sunset": 1795016817
-    },
-    "timezone": 3600,
-    "id": 3163858,
-    "name": "Zocca",
-    "cod": 200
-}
- */

@@ -39,4 +39,5 @@ const useDetailWeatherScreen = (measurementSystem) => {
     return [getCityWeather, isLoading, error];
 }
 
+
 export default useDetailWeatherScreen;

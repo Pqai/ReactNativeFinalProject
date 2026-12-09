@@ -35,6 +35,9 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         backgroundColor: "#7d5883",
         borderRadius: 10,
+        borderColor: "#7e6580",
+        borderWidth: 5,
+
     },
     textInformationSide: {
         //marginVertical: ,
@@ -65,5 +68,6 @@ const styles = StyleSheet.create({
         height: (width * 0.33 * 7) / 9,
     },
 })
+
 
 export default MiniWeatherCardComponent;

@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
         //margin: 20,
         //flexDirection: "row",
         //padding: 10,
-        height: "70%",
+        height: (width * 0.98 * 7) / 9,
         width: width * 0.98,
         backgroundColor: "#7d5883",
         borderRadius: 10,
@@ -101,5 +101,6 @@ const styles = StyleSheet.create({
         flex: 1
     }
 })
+
 
 export default MainWeatherCardComponent;

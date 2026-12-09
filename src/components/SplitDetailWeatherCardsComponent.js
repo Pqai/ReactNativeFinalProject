@@ -30,6 +30,8 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         backgroundColor: "#7d5883",
         borderRadius: 10,
+        borderColor: "#7e6580",
+        borderWidth: 5,
 
     },
     textContainer: {
@@ -44,5 +46,6 @@ const styles = StyleSheet.create({
         fontSize: 20,
     }
 })
+
 
 export default SplitDetailWeatherCardsComponent;
