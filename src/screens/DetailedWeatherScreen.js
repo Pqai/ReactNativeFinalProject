@@ -24,7 +24,7 @@ const ConvertMetersToKm = (data, measurementSystem) => {
     if (measurementSystem === "metric") {
         return `${(data * 0.001).toFixed(2)} km`;
     } else {
-        //Returns miles if impeerial
+        //Returns miles if imperial
         return `${(data / 1609.34708789).toFixed(2)} miles`;
     }
 };
@@ -57,6 +57,7 @@ const DetailedWeatherScreen = ({ route }) => {
                 country={weatherData.sys.country}
                 temperature={weatherData.main.temp}
                 image_url={weatherData.weather[0].icon}
+                measurementSystem={measurementSystem}
             />
             <View style={styles.weatherCardGrid}>
                 <DetailWeatherCardsComponent

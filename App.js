@@ -1,11 +1,10 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { StatusBar } from 'expo-status-bar';
 import HomeScreen from './src/screens/HomeScreen';
 import SearchScreen from './src/screens/SearchScreen';
 import DetailedWeatherScreen from './src/screens/DetailedWeatherScreen';
 import { MeasurementSystemProvider } from './src/hooks/useMeasurementSystem';
-import { useState } from 'react';
+
 
 const Stack = createNativeStackNavigator();
 
