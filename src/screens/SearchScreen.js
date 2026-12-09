@@ -59,6 +59,7 @@ const SearchScreen = () => {
                                     country={item.sys.country}
                                     temperature={item.main.temp}
                                     image_url={item.weather[0].icon}
+                                    measurementSystem={measurementSystem}
                                 />
                             </TouchableOpacity>
                         </View>
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     miniWeatherCard: {
-        margin: 10,
+        marginTop: 20,
     },
     errorText: {
         fontSize: 20,

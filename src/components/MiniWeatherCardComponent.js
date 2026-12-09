@@ -29,7 +29,7 @@ const MiniWeatherCardComponent = ({ city, country, temperature, image_url, measu
 const styles = StyleSheet.create({
     miniWeatherCard: {
         padding: 5,
-        width: width * 0.90,
+        width: width * 0.97,
         height: width * 0.38 + 20,
         flexDirection: "row",
         backgroundColor: "#88708c",
@@ -52,14 +52,14 @@ const styles = StyleSheet.create({
     },
     temperatureText: {
         marginTop: 5,
-        fontSize: 50,
+        fontSize: 40,
     },
     cityNameText: {
         fontSize: 25,
         fontWeight: "bold"
     },
     countryNameText: {
-        fontSize: 15,
+        fontSize: 18,
         marginBottom: 25,
     },
     weatherIcon: {
