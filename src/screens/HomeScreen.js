@@ -1,12 +1,9 @@
-import React, { useEffect, useReducer, useState, useContext } from 'react';
-import { useRoute } from '@react-navigation/native';
-import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View, Image, Dimensions } from "react-native";
-import { SafeAreaView, SafeAreaProvider, SafeAreaInsetsContext, useSafeAreaInsets, } from 'react-native-safe-area-context';
+import { StyleSheet, Text, TouchableOpacity, View, Dimensions } from "react-native";
+import { useSafeAreaInsets, } from 'react-native-safe-area-context';
 
 import MainWeatherCardComponent from '../components/MainWeatherCardComponent';
 import SearchBarComponent from '../components/SearchBarComponent';
 import TopBarLogoComponent from '../components/TopBarLogoComponent';
-import useGelocatingApi from '../hooks/useGeolocatingApi';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 import useYourCity from '../hooks/useYourCity';
 
@@ -25,7 +22,6 @@ const HomeScreen = ({ navigation }) => {
         setMeasurementSystem(previousState => previousState === "metric" ? "imperial" : "metric");
     }
 
-    //https://api.openweathermap.org/data/2.5/weather?lat=51.0501&lon=-114.0853&appid={API key}
     return (
         <View style={[styles.MainContainer, { paddingBottom: Math.max(insets.bottom, 16) }]}>
             <TopBarLogoComponent />
@@ -41,7 +37,15 @@ const HomeScreen = ({ navigation }) => {
                 <View style={styles.EmptyBlock}>{/** Empty Block to allow open styling needed in the wireframe*/}</View>
             </View>
 
-            {yourCity && (
+            {isLoading && (
+                <Text style={styles.loadingText}>Loading</Text>
+            )}
+
+            {error && (
+                <Text style={styles.errorText}>Unable to get your cities weather. Please reload.</Text>
+            )}
+
+            {!isLoading && !error && yourCity && (
                 <TouchableOpacity
                     onPress={() => navigation.navigate("DetailedWeather", {
                         weatherData: yourCity
@@ -67,29 +71,20 @@ const styles = StyleSheet.create({
     MainContainer: {
         padding: 10,
         flex: 1,
-        //alignItems: "center",
     },
     HeaderText: {
         fontSize: 40,
         fontWeight: "bold",
         flex: 3,
-
     },
     HeaderContainer: {
-        //flex: 0.5,
         height: (width * 0.4 * 7) / 9,
         flexDirection: "row",
-        //marginVertical: 20,
-        //marginHorizontal: 10,
-        //justifyContent: "center"
     },
     TheMainDeco: {
         flexDirection: "column",
-        //alignContent: "center",
-        //alignItems: "center",
         paddingVertical: 5,
         flex: 3,
-
         justifyContent: "center",
     },
     DashLine: {
@@ -100,6 +95,17 @@ const styles = StyleSheet.create({
     },
     EmptyBlock: {
         flex: 1
+    },
+    errorText: {
+        fontSize: 20,
+        textAlign: "center",
+        marginVertical: 20,
+        color: "#fa3939",
+    },
+    loadingText: {
+        fontSize: 20,
+        textAlign: "center",
+        marginVertical: 20,
     },
 });
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { Text, View, StyleSheet, Dimensions } from "react-native";
 
 
@@ -29,7 +28,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
-        backgroundColor: "#7d5883",
+        backgroundColor: "#88708c",
         borderRadius: 10,
         borderColor: "#7e6580",
         borderWidth: 5,
@@ -43,7 +42,7 @@ const styles = StyleSheet.create({
     },
     textInformationData: {
         fontSize: 15,
-    }
+    },
 });
 
 

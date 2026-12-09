@@ -4,7 +4,7 @@ import { Text, View, StyleSheet, Image, Dimensions } from "react-native";
 const { width, height } = Dimensions.get("window");
 
 //A smaller version of the main weather card meant for being displayed in the Flatlist when searching on the search screen
-const MiniWeatherCardComponent = ({ city, country, temperature, image_url, navigateToPage }) => {
+const MiniWeatherCardComponent = ({ city, country, temperature, image_url }) => {
     //Mini cards for the flatlist display in the search screen
     return (
         <View style={styles.miniWeatherCard}>
@@ -29,11 +29,10 @@ const MiniWeatherCardComponent = ({ city, country, temperature, image_url, navig
 const styles = StyleSheet.create({
     miniWeatherCard: {
         padding: 5,
-        //marginVertical: 8,
         width: width * 0.90,
         height: width * 0.38 + 20,
         flexDirection: "row",
-        backgroundColor: "#7d5883",
+        backgroundColor: "#88708c",
         borderRadius: 10,
         borderColor: "#7e6580",
         borderWidth: 5,

@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import WeatherLayer from "../api/WeatherLayer";
-import { useNavigation } from "@react-navigation/native";
 
 
 const useGelocatingApi = (measurementSystem) => {
@@ -14,7 +13,6 @@ const useGelocatingApi = (measurementSystem) => {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
     const [searchedCity, setSearchedCity] = useState([]);
-    const navigation = useNavigation();
 
     const searchCities = async (searchCityKey) => {
 
@@ -34,6 +32,11 @@ const useGelocatingApi = (measurementSystem) => {
                     limit: 3,
                 }
             });
+
+            if (response.data.length === 0) {
+                setSearchedCity([]);
+                setError("No locations found. Please search again");
+            }
 
             //Second API call that takes the lon and lat and uses it to grab a cities weather 
             const weatherResults = await Promise.all(

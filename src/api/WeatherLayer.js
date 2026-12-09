@@ -5,4 +5,4 @@ export default axios.create({
     params: {
         appid: process.env.EXPO_PUBLIC_WEATHER_API_KEY
     },
-})
+});

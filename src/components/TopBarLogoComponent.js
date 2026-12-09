@@ -1,10 +1,5 @@
-import React from "react";
-import { View, StyleSheet, TouchableOpacity, Image, Dimensions } from "react-native";
-import BackButtonComponent from "./BackButtonComponent";
-import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import { View, StyleSheet, Image } from "react-native";
 
-
-const { width, height } = Dimensions.get("window");
 
 //The dedicated row at the top of every screen to display a logo image
 const TopBarLogoComponent = () => {
@@ -21,7 +16,6 @@ const TopBarLogoComponent = () => {
 
 const styles = StyleSheet.create({
     container: {
-        //flex: 1,
         flexDirection: "row",
         alignItems: "flex-start",
         justifyContent: "flex-start",

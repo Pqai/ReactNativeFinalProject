@@ -1,7 +1,6 @@
-import React, { useReducer, useState, useEffect } from 'react';
-import { useRoute } from '@react-navigation/native';
-import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View, Image, Dimensions } from "react-native";
-import { SafeAreaView, SafeAreaProvider, SafeAreaInsetsContext, useSafeAreaInsets, } from 'react-native-safe-area-context';
+import React, { useState } from 'react';
+import { FlatList, StyleSheet, TouchableOpacity, View, Text, Dimensions } from "react-native";
+import { useSafeAreaInsets, } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
 import SearchBarComponent from '../components/SearchBarComponent';
@@ -11,13 +10,16 @@ import useGelocatingApi from '../hooks/useGeolocatingApi';
 import { useMeasurementSystemContext } from '../hooks/useMeasurementSystem';
 
 
+const { width, height } = Dimensions.get("window");
+
+
 const SearchScreen = () => {
 
     const insets = useSafeAreaInsets();
 
     const { measurementSystem } = useMeasurementSystemContext();
     const [search, setSearch] = useState('');
-    const [searchedCity, searchCities, isSearching, searchError] = useGelocatingApi(measurementSystem);
+    const [searchedCity, searchCities, isLoading, error] = useGelocatingApi(measurementSystem);
 
     const navigation = useNavigation();
 
@@ -31,42 +33,83 @@ const SearchScreen = () => {
                 searchCity={() => searchCities(search)}
             />
 
-            <FlatList
-                data={searchedCity}
-                keyExtractor={(item) => `${item.coord.lat}-${item.coord.lon}`}
-                renderItem={({ item }) => (
-                    <View
-                        style={styles.miniWeatherCard}
-                    >
-                        <TouchableOpacity
-                            onPress={() => navigation.navigate("DetailedWeather", {
-                                weatherData: item
-                            })}
+            {isLoading && (
+                <Text style={styles.loadingText}>Loading</Text>
+            )}
+
+            {error && (
+                <Text style={styles.errorText}>Unable to get your searched cities weather. Please try again.</Text>
+            )}
+
+            {!isLoading && !error && searchedCity.length > 0 && (
+                <FlatList
+                    data={searchedCity}
+                    keyExtractor={(item) => `${item.coord.lat}-${item.coord.lon}`}
+                    renderItem={({ item }) => (
+                        <View
+                            style={styles.miniWeatherCard}
                         >
-                            <MiniWeatherCardComponent
-                                city={item.name}
-                                country={item.sys.country}
-                                temperature={item.main.temp}
-                                image_url={item.weather[0].icon}
-                            />
-                        </TouchableOpacity>
-                    </View>
-                )}
-            />
+                            <TouchableOpacity
+                                onPress={() => navigation.navigate("DetailedWeather", {
+                                    weatherData: item
+                                })}
+                            >
+                                <MiniWeatherCardComponent
+                                    city={item.name}
+                                    country={item.sys.country}
+                                    temperature={item.main.temp}
+                                    image_url={item.weather[0].icon}
+                                />
+                            </TouchableOpacity>
+                        </View>
+                    )}
+                />
+            )}
+
+            {!isLoading && !error && searchedCity.length === 0 && (
+                <View>
+                    <Text style={styles.guidingText}>Search a city to find out its weather</Text>
+
+                    <View style={styles.decoBox}>{/**Colour Box*/}</View>
+                </View>
+            )}
         </View>
     )
-}
+};
 
 const styles = StyleSheet.create({
     MainContainer: {
         padding: 10,
         flex: 1,
         alignItems: "center",
-        justifyContent: "space-around"
     },
     miniWeatherCard: {
         margin: 10,
-    }
+    },
+    errorText: {
+        fontSize: 20,
+        textAlign: "center",
+        marginVertical: 20,
+        color: "#fa3939",
+    },
+    loadingText: {
+        fontSize: 20,
+        textAlign: "center",
+        marginVertical: 20,
+    },
+    guidingText: {
+        fontSize: 50,
+        fontWeight: "bold",
+        textAlign: "center",
+        marginVertical: 80,
+    },
+    decoBox: {
+        backgroundColor: "#88708c",
+        height: "100%",
+        width: width * 1,
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
+    },
 });
 
 

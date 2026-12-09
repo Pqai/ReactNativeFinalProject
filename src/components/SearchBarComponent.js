@@ -1,5 +1,4 @@
-import React from "react";
-import { Text, View, StyleSheet, TouchableOpacity, TextInput, Dimensions } from "react-native";
+import { View, StyleSheet, TouchableOpacity, TextInput, Dimensions } from "react-native";
 import BackButtonComponent from "./BackButtonComponent";
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { useNavigation } from "@react-navigation/native";
@@ -58,7 +57,7 @@ const styles = StyleSheet.create({
         height: 20,
         justifyContent: "center",
         alignItems: "center",
-    }
+    },
 });
 
 

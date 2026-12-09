@@ -1,7 +1,5 @@
-import React, { useReducer, useState } from 'react';
-import { useRoute } from '@react-navigation/native';
-import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View, Image, Dimensions } from "react-native";
-import { SafeAreaView, SafeAreaProvider, SafeAreaInsetsContext, useSafeAreaInsets, } from 'react-native-safe-area-context';
+import { StyleSheet, View } from "react-native";
+import { useSafeAreaInsets, } from 'react-native-safe-area-context';
 
 import SearchBarComponent from '../components/SearchBarComponent';
 import MainWeatherCardComponent from '../components/MainWeatherCardComponent';
@@ -96,16 +94,15 @@ const DetailedWeatherScreen = ({ route }) => {
 
 const styles = StyleSheet.create({
     MainContainer: {
-        padding: 10,
+        padding: 5,
         flex: 1,
+        alignContent: "center",
     },
     weatherCardGrid: {
         paddingVertical: 5,
         flexDirection: "row",
-        //flex: 4
-        //padding
         gap: 10,
-    }
+    },
 });
 
 

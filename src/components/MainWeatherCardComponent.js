@@ -1,4 +1,3 @@
-import React from "react";
 import { Text, View, StyleSheet, TouchableOpacity, Image, Dimensions } from "react-native";
 
 
@@ -43,13 +42,9 @@ const MainWeatherCardComponent = ({ city, country, temperature, measurementSyste
 
 const styles = StyleSheet.create({
     container: {
-        //flex: 1,
-        //margin: 20,
-        //flexDirection: "row",
-        //padding: 10,
         height: (width * 0.98 * 7) / 9,
         width: width * 0.98,
-        backgroundColor: "#7d5883",
+        backgroundColor: "#88708c",
         borderRadius: 10,
         marginVertical: 5,
         borderColor: "#7e6580",
@@ -76,11 +71,9 @@ const styles = StyleSheet.create({
     },
     countryName: {
         fontSize: 20,
-
     },
     temperatureInfo: {
         fontSize: 40,
-
     },
     switchMeasurementsButton: {
         borderRadius: 10,
@@ -98,7 +91,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 5,
         flexDirection: "row",
         flex: 1
-    }
+    },
 });
 
 

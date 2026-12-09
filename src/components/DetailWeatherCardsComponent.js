@@ -1,4 +1,3 @@
-import React from "react";
 import { Text, View, StyleSheet, Dimensions } from "react-native";
 
 
@@ -25,11 +24,10 @@ const styles = StyleSheet.create({
         height: (width * 0.30),
         justifyContent: "center",
         alignItems: "flex-start",
-        backgroundColor: "#7d5883",
+        backgroundColor: "#88708c",
         borderRadius: 10,
         borderColor: "#7e6580",
         borderWidth: 5,
-
     },
     textContainer: {
         marginHorizontal: 2,
@@ -40,7 +38,7 @@ const styles = StyleSheet.create({
     },
     textInformationData: {
         fontSize: 25,
-    }
+    },
 });
 
 
